@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2C1810">
+  <meta property="og:title" content="Che tipo di allevatore sei? — Archetipi del TPR">
+  <meta property="og:description" content="16 domande per scoprire il tuo archetipo tra gli allevatori di cavallo da tiro pesante nel XXI secolo.">
+  <title>Archetipi dell'Allevatore — Cavallo da Tiro Pesante nel XXI Secolo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:      #F7F0E3;
+      --white:      #FEFCF8;
+      --brown-dark: #2C1810;
+      --brown-mid:  #6B3A2A;
+      --brown-soft: #5A4035;
+      --gold:       #C8952C;
+      --gold-light: rgba(200,149,44,0.12);
+      --sage:       #6B8F5E;
+      --muted:      #9A7C6B;
+      --border:     rgba(44,24,16,0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+      background: var(--cream);
+      color: var(--brown-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px 60px;
+    }
+
+    .screen { display: none; width: 100%; max-width: 680px; }
+    .screen.active { display: block; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.45s ease both; }
+
+    /* ─── INTRO ─── */
+    .card {
+      background: var(--white);
+      border-radius: 6px;
+      box-shadow: 0 6px 40px rgba(44,24,16,0.13);
+      overflow: hidden;
+    }
+
+    .card-top-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--sage) 100%);
+    }
+
+    .intro-inner {
+      padding: 56px 52px 52px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--brown-dark);
+      margin-bottom: 28px;
+    }
+
+    .intro-desc {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--brown-soft);
+      margin-bottom: 36px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .axes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+
+    .axis-pill {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .axis-pill h4 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .axis-pill p {
+      font-size: 0.84rem;
+      color: var(--brown-soft);
+      line-height: 1.45;
+    }
+
+    .axis-pill strong { color: var(--brown-dark); }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--brown-dark);
+      color: var(--cream);
+      border: none;
+      padding: 17px 54px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--brown-mid); }
+    .btn-primary:active { transform: scale(0.975); }
+
+    .intro-note {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ─── QUIZ ─── */
+    .quiz-header { margin-bottom: 20px; }
+
+    .progress-track {
+      background: rgba(44,24,16,0.1);
+      height: 4px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--sage));
+      transition: width 0.5s ease;
+    }
+
+    .progress-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .question-card {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 38px 40px;
+      box-shadow: 0 4px 22px rgba(44,24,16,0.1);
+      margin-bottom: 14px;
+    }
+
+    .q-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .q-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.45;
+      color: var(--brown-dark);
+    }
+
+    .answers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-btn {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      padding: 17px 20px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--brown-dark);
+      transition: border-color 0.18s, background 0.18s;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-height: 54px;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+
+    .answer-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+
+    .answer-btn:disabled { cursor: default; }
+
+    .answer-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brown-mid);
+      margin-top: 1px;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .answer-btn.selected .answer-letter {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* ─── RESULT ─── */
+    .result-header {
+      padding: 50px 50px 38px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .result-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--brown-dark);
+      margin-bottom: 22px;
+    }
+
+    .result-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--brown-mid);
+      line-height: 1.65;
+      padding-left: 18px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .result-body { padding: 40px 50px 50px; }
+
+    .result-desc {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: #3D2419;
+      margin-bottom: 36px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .detail-box {
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+
+    .detail-box.full { grid-column: 1 / -1; }
+
+    .detail-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+
+    .detail-value {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--brown-dark);
+    }
+
+    /* ─── AXES CHART ─── */
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 18px;
+    }
+
+    .chart-wrap {
+      max-width: 320px;
+      margin: 0 auto 40px;
+    }
+
+    .chart-wrap svg { width: 100%; height: auto; display: block; }
+
+    /* ─── TOP 3 ─── */
+    .top3-section {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      margin-bottom: 34px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bar-name {
+      font-size: 0.83rem;
+      color: var(--brown-dark);
+      width: 175px;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 9px;
+      background: var(--cream);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      width: 0;
+      transition: width 0.9s ease;
+    }
+
+    .bar-score {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      width: 22px;
+      text-align: right;
+    }
+
+    /* ─── RESTART ─── */
+    .btn-outline {
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid var(--brown-dark);
+      color: var(--brown-dark);
+      padding: 15px 30px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--brown-dark); color: var(--cream); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      body { padding: 18px 12px 48px; }
+      .intro-inner { padding: 38px 24px 40px; }
+      .intro-title { font-size: 1.65rem; }
+      .axes-grid { grid-template-columns: 1fr; }
+      .question-card { padding: 28px 22px; }
+      .q-text { font-size: 1.15rem; }
+      .result-header { padding: 36px 24px 30px; }
+      .result-name { font-size: 1.7rem; }
+      .result-body { padding: 30px 24px 40px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .detail-box.full { grid-column: 1; }
+      .bar-name { width: 135px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ INTRO ═══════════════════ -->
+<div id="screen-intro" class="screen active">
+  <div class="card fade-up">
+    <div class="card-top-bar"></div>
+    <div class="intro-inner">
+      <p class="eyebrow">Scopri il tuo archetipo</p>
+      <h1 class="intro-title">Archetipi dell'Allevatore di Cavallo da Tiro Pesante nel XXI Secolo</h1>
+      <p class="intro-desc">
+        Sedici domande per scoprire quale dei otto archetipi definisce il tuo modo di allevare,
+        scegliere, conservare e immaginare il futuro del cavallo da tiro pesante.
+        Non ci sono risposte giuste o sbagliate — solo specchi.
+      </p>
+      <div class="axes-grid">
+        <div class="axis-pill">
+          <h4>Asse orizzontale</h4>
+          <p><strong>RADICI ←→ ORIZZONTE</strong><br>Quanto guardi al passato e al territorio vs. al futuro e alla rete</p>
+        </div>
+        <div class="axis-pill">
+          <h4>Asse verticale</h4>
+          <p><strong>GENETICA ←→ RELAZIONE</strong><br>Quanto sei mosso dalla selezione della razza vs. dal legame con l'animale</p>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">Inizia il questionario</button>
+      <p class="intro-note">16 domande · circa 5 minuti</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ QUIZ ═══════════════════ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <p class="progress-label" id="progress-label">Domanda 1 di 16</p>
+  </div>
+  <div class="question-card fade-up" id="question-card">
+    <p class="q-number" id="q-number">Domanda 01</p>
+    <h2 class="q-text" id="q-text"></h2>
+  </div>
+  <div class="answers-list" id="answers-list"></div>
+</div>
+
+<!-- ═══════════════════ RESULT ═══════════════════ -->
+<div id="screen-result" class="screen">
+  <div class="card fade-up">
+    <div id="result-stripe" class="card-top-bar" style="height:6px"></div>
+    <div class="result-header">
+      <p class="result-tag">Il tuo archetipo è</p>
+      <h2 class="result-name" id="result-name"></h2>
+      <p class="result-quote" id="result-quote"></p>
+    </div>
+    <div class="result-body">
+      <p class="result-desc" id="result-desc"></p>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <p class="detail-label">Matrice archetipica</p>
+          <p class="detail-value" id="d-matrix"></p>
+        </div>
+        <div class="detail-box">
+          <p class="detail-label">Motivazione profonda</p>
+          <p class="detail-value" id="d-motivation"></p>
+        </div>
+        <div class="detail-box">
+          <p class="detail-label">Paura</p>
+          <p class="detail-value" id="d-fear"></p>
+        </div>
+        <div class="detail-box">
+          <p class="detail-label">Ombra</p>
+          <p class="detail-value" id="d-shadow"></p>
+        </div>
+      </div>
+
+      <p class="section-title">La tua posizione sulle due tensioni</p>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 300 300" id="axes-svg" aria-hidden="true"></svg>
+      </div>
+
+      <div class="top3-section">
+        <p class="section-title">I tuoi archetipi più vicini</p>
+        <div id="top3-list"></div>
+      </div>
+
+      <button class="btn-outline" onclick="restartQuiz()">Ricomincia il questionario</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+
+// Index key: CS=0 PT=1 NS=2 RC=3 AV=4 TR=5 EF=6 SB=7
+
+const ARC = [
+  {
+    id:'CS', name:'Il Custode del Sangue',
+    quote:'"Ogni accoppiamento è una scelta che parla a chi verrà dopo di noi"',
+    matrix:'Saggio + Angelo Custode',
+    desc:'Per te la selezione è un atto di responsabilità intergenerazionale. Studi i pedigree, conosci le linee di sangue, ragioni in termini di dimensione genetica effettiva e coefficienti di consanguineità. Non allevi per il mercato di oggi ma per la popolazione di domani. La tua cura è la più profonda: è rivolta alla razza come organismo vivente nel tempo lungo.',
+    motivation:'Stabilità e continuità',
+    fear:'L\'erosione genetica silenziosa, l\'irrilevanza del proprio lavoro',
+    shadow:'Il rischio di diventare elitario, di giudicare gli altri allevatori "incompetenti"',
+    color:'#4A3728',
+    ax:{ x:-0.50, y: 0.85 }
+  },
+  {
+    id:'PT', name:'Il Pastore di Terra',
+    quote:'"Il cavallo non esiste senza il suo pascolo, e il pascolo non esiste senza il cavallo"',
+    matrix:'Creatore + Esploratore',
+    desc:'Per te il TPR è inseparabile dal territorio. Il tuo cavallo è un agente ecosistemico: mantiene i pascoli, tiene aperti i sentieri, costruisce paesaggio. Vedi la selezione come parte di un sistema più ampio — suolo, acqua, vegetazione, comunità umana. Il tuo allevamento è un atto di resistenza territoriale.',
+    motivation:'Appartenenza e radicamento',
+    fear:'L\'abbandono del territorio, la perdita del contesto in cui la razza ha senso',
+    shadow:'Il rischio di idealizzare il passato, di rifiutare qualsiasi cambiamento',
+    color:'#5C7A4E',
+    ax:{ x:-0.75, y:-0.25 }
+  },
+  {
+    id:'NS', name:'Il Narratore di Stirpi',
+    quote:'"Io non allevo solo cavalli — allevo la memoria di un mondo"',
+    matrix:'Saggio + Creatore',
+    desc:'Conosci le genealogie non come dati ma come storie: sai chi era la madre di quella fattrice, chi l\'ha allevata, in che stalla è cresciuta, che carattere aveva. Trasformi la zootecnia in narrazione. Sei spesso la persona a cui gli altri si rivolgono per sapere "com\'era una volta". La tua funzione è culturale prima che produttiva.',
+    motivation:'Indipendenza e conoscenza',
+    fear:'Che la memoria si perda, che nessuno raccolga il testimone',
+    shadow:'Il rischio di vivere nel passato e non accettare l\'evoluzione della razza',
+    color:'#7A5C35',
+    ax:{ x:-0.70, y: 0.15 }
+  },
+  {
+    id:'RC', name:'Il Ribelle della Conservazione',
+    quote:'"Non chiedo permesso per difendere ciò che è giusto"',
+    matrix:'Fuorilegge/Ribelle + Eroe',
+    desc:'Hai capito che conservare una razza nel XXI secolo è un atto politico. Sfidi le burocrazie, contesti i programmi genetici inadeguati, pretendi trasparenza dagli enti. Non accetti lo status quo quando mette a rischio la biodiversità. Sei scomodo, a volte divisivo, ma spesso sei quello che fa muovere le cose.',
+    motivation:'Cambiamento e giustizia',
+    fear:'La rassegnazione collettiva, il compromesso che uccide lentamente la razza',
+    shadow:'Il rischio di bruciare ponti, di trasformare ogni questione tecnica in conflitto',
+    color:'#8B3A2A',
+    ax:{ x: 0.25, y: 0.70 }
+  },
+  {
+    id:'AV', name:'L\'Artigiano del Vivente',
+    quote:'"Lo dicono i miei cavalli se sto facendo bene"',
+    matrix:'Creatore + Uomo Comune',
+    desc:'Sei pratico, concreto, conosci il mestiere nel corpo. Sai come nasce un puledro, come si gestisce una mandria al pascolo, quando intervenire e quando lasciar fare la natura. La tua selezione è empirica, basata sull\'occhio, sull\'esperienza, sul fare quotidiano. Non teorizza: fa. Ed è spesso il punto di riferimento silenzioso della comunità allevatoriale.',
+    motivation:'Stabilità e competenza concreta',
+    fear:'Essere considerato "superato" dalla zootecnia accademica',
+    shadow:'Il rischio di diffidare della scienza, di contrapporre esperienza e conoscenza',
+    color:'#8B7355',
+    ax:{ x:-0.35, y: 0.10 }
+  },
+  {
+    id:'TR', name:'Il Tessitore di Reti',
+    quote:'"Da soli alleviamo cavalli. Insieme salviamo una razza"',
+    matrix:'Amante + Sovrano',
+    desc:'Hai capito che la conservazione è un\'impresa collettiva. Metti in relazione allevatori, associazioni, ricercatori, territori. Organizzi incontri, crei connessioni, costruisci comunità. Non sei necessariamente il migliore in stalla, ma senza di te il sistema non tiene. La tua selezione è quella dei rapporti umani.',
+    motivation:'Appartenenza e costruzione di comunità',
+    fear:'L\'isolamento, la frammentazione, il "ciascuno per sé"',
+    shadow:'Il rischio di privilegiare la diplomazia alla verità, di evitare i conflitti necessari',
+    color:'#3A6B7A',
+    ax:{ x: 0.50, y:-0.50 }
+  },
+  {
+    id:'EF', name:'L\'Esploratore di Frontiere',
+    quote:'"Non voglio conservare un fossile — voglio dare un futuro a un gigante"',
+    matrix:'Esploratore + Mago',
+    desc:'Guardi avanti. Studi le esperienze internazionali, sperimenti nuovi impieghi del TPR (servizi ecosistemici, riabilitazione equestre, trazione animale in agricoltura rigenerativa, turismo lento), cerchi i ponti tra tradizione e innovazione. Non rinnega il passato, ma rifiuti la nostalgia come unica strategia di sopravvivenza.',
+    motivation:'Indipendenza e trasformazione',
+    fear:'Che la razza venga museificata, ridotta a reliquia folklorica',
+    shadow:'Il rischio di correre troppo avanti e perdere il contatto con la base allevatoriale',
+    color:'#4A6B3A',
+    ax:{ x: 0.85, y: 0.10 }
+  },
+  {
+    id:'SB', name:'La Sentinella del Branco',
+    quote:'"Se il cavallo non sta bene, non esiste selezione che valga"',
+    matrix:'Angelo Custode + Innocente',
+    desc:'Per te tutto parte dalla relazione con l\'animale. Osservi il comportamento, rispetti l\'etologia, ti preoccupi del benessere prima che della morfologia. La tua selezione è anche una selezione etica: non accetti pratiche che sacrifichino il cavallo alla performance o al numero. Porti nel mondo dell\'allevamento da tiro la sensibilità del mondo equestre più ampio.',
+    motivation:'Connessione e cura',
+    fear:'La strumentalizzazione dell\'animale, la riduzione del cavallo a "prodotto"',
+    shadow:'Il rischio di antropomorfizzare, di opporre emozione a ragione zootecnica',
+    color:'#5A7A8B',
+    ax:{ x:-0.05, y:-0.80 }
+  }
+];
+
+// Scores array index matches ARC index: [CS,PT,NS,RC,AV,TR,EF,SB]
+const Q = [
+  {
+    t: "Cosa ti ha spinto ad allevare cavalli da tiro pesante?",
+    a: [
+      { t:"La responsabilità verso il patrimonio genetico della razza — qualcuno deve farlo con rigore", s:[3,0,0,0,0,0,0,0] },
+      { t:"Il legame con la mia terra: il cavallo fa parte del paesaggio in cui sono cresciuto", s:[0,3,0,0,0,0,0,0] },
+      { t:"La volontà di non perdere la memoria di queste stirpi — conosco storie che nessun altro conosce", s:[0,0,3,0,0,0,0,0] },
+      { t:"La certezza che questa razza abbia ancora un futuro concreto, e la voglia di costruirlo", s:[0,0,0,0,0,0,3,0] }
+    ]
+  },
+  {
+    t: "Quando guardi un puledro appena nato, qual è il tuo primo pensiero?",
+    a: [
+      { t:"Calcolo mentalmente cosa porta alla razza — pedigree e variabilità genetica che introduce", s:[3,0,0,0,0,0,0,0] },
+      { t:"Osservo se è sereno, come si relaziona con la madre, se il primo contatto è buono", s:[0,0,0,0,0,0,0,3] },
+      { t:"Penso a tutti i cavalli che lo hanno preceduto in questa stirpe — la storia che porta con sé", s:[0,0,3,0,0,0,0,0] },
+      { t:"Mi chiedo già che lavoro potrà fare quando sarà grande", s:[0,0,0,0,3,0,0,0] }
+    ]
+  },
+  {
+    t: "Come scegli gli accoppiamenti?",
+    a: [
+      { t:"Studio pedigree, coefficienti di consanguineità, variabilità genetica della popolazione", s:[3,0,0,0,0,0,0,0] },
+      { t:"Mi baso sull'occhio e sull'esperienza accumulata nel tempo — la teoria viene dopo", s:[0,0,0,0,3,0,0,0] },
+      { t:"Valuto prima il benessere e il carattere degli animali coinvolti", s:[0,0,0,0,0,0,0,3] },
+      { t:"Discuto con altri allevatori, condivido le mie valutazioni prima di decidere", s:[0,0,0,0,0,3,0,0] }
+    ]
+  },
+  {
+    t: "Qual è il tuo rapporto con le istituzioni (associazioni di razza, enti zootecnici, libri genealogici)?",
+    a: [
+      { t:"Le rispetto ma non esito a contestarle quando vedo scelte che mettono a rischio la razza", s:[0,0,0,3,0,0,0,0] },
+      { t:"Le utilizzo come tramite per costruire ponti tra allevatori diversi", s:[0,0,0,0,0,3,0,0] },
+      { t:"Mi fido soprattutto della mia esperienza diretta — le seguo, ma non ciecamente", s:[0,0,0,0,3,0,0,0] },
+      { t:"Devono garantire la tutela della biodiversità genetica: è il loro compito principale", s:[3,0,0,0,0,0,0,0] }
+    ]
+  },
+  {
+    t: "Cosa ti spaventa di più per il futuro della razza?",
+    a: [
+      { t:"La perdita di variabilità genetica e la consanguineità che avanza senza controllo", s:[3,0,0,0,0,0,0,0] },
+      { t:"L'abbandono dei territori in cui la razza ha sempre vissuto e ha ancora senso", s:[0,3,0,0,0,0,0,0] },
+      { t:"Che la memoria storica delle stirpi vada perduta — chi la raccoglierà dopo di noi?", s:[0,0,3,0,0,0,0,0] },
+      { t:"Che la razza venga museificata e ridotta a reliquia folklorica senza futuro produttivo", s:[0,0,0,0,0,0,3,0] }
+    ]
+  },
+  {
+    t: "Qual è il ruolo del cavallo da tiro nella tua visione?",
+    a: [
+      { t:"È un organismo genetico che appartiene al tempo lungo — va gestito come una popolazione", s:[3,0,0,0,0,0,0,0] },
+      { t:"È parte integrante del paesaggio e dell'ecosistema locale — toglierlo impoverisce il territorio", s:[0,3,0,0,0,0,0,0] },
+      { t:"È il portatore di una storia che va raccontata e tramandata alle generazioni future", s:[0,0,3,0,0,0,0,0] },
+      { t:"È uno strumento di cambiamento possibile — per l'agricoltura rigenerativa, il turismo lento", s:[0,0,0,0,0,0,3,0] }
+    ]
+  },
+  {
+    t: "Come ti relazioni con gli altri allevatori?",
+    a: [
+      { t:"Cerco di mettere in contatto persone che non si conoscono, di costruire ponti tra realtà diverse", s:[0,0,0,0,0,3,0,0] },
+      { t:"Faccio notare quando qualcuno trascura il benessere degli animali — su questo non transigo", s:[0,0,0,0,0,0,0,3] },
+      { t:"Condivido la mia esperienza pratica, insegno quello che so — preferisco i fatti alle teorie", s:[0,0,0,0,3,0,0,0] },
+      { t:"Confronto le mie scelte genetiche con quelle degli altri, discuto di linee di sangue", s:[3,0,0,0,0,0,0,0] }
+    ]
+  },
+  {
+    t: "Quando senti parlare di \"innovazione\" nell'allevamento del TPR, cosa pensi?",
+    a: [
+      { t:"Che vada vagliata con cura — non tutto ciò che è nuovo è progresso per la razza", s:[0,0,3,0,0,0,0,0] },
+      { t:"Che debba sempre radicarsi nel territorio e rispettare la tradizione locale", s:[0,3,0,0,0,0,0,0] },
+      { t:"Che sia benvenuta, purché non comprometta la salute genetica della razza nel lungo periodo", s:[3,0,0,0,0,0,0,0] },
+      { t:"Che sia la strada obbligata se vogliamo che questa razza abbia un futuro e non sia solo un museo", s:[0,0,0,0,0,0,3,0] }
+    ]
+  },
+  {
+    t: "Hai mai avuto conflitti con istituzioni o altri allevatori per difendere la razza?",
+    a: [
+      { t:"Sì, più di una volta — e non me ne pento, certi conflitti sono necessari per cambiare le cose", s:[0,0,0,3,0,0,0,0] },
+      { t:"Preferisco mediare, costruire accordi e trovare punti comuni piuttosto che scontrarmi", s:[0,0,0,0,0,3,0,0] },
+      { t:"Ho le mie opinioni ma cerco di non litigare — mi fido più del lavoro quotidiano in stalla", s:[0,0,0,0,3,0,0,0] },
+      { t:"Mi concentro sul benessere dei miei animali più che sulle battaglie esterne", s:[0,0,0,0,0,0,0,3] }
+    ]
+  },
+  {
+    t: "Cosa vuol dire per te \"conservare una razza\"?",
+    a: [
+      { t:"Mantenere la variabilità genetica e la salute della popolazione nel lungo periodo", s:[3,0,0,0,0,0,0,0] },
+      { t:"Tenere vivo il legame con il territorio e il pascolo in cui la razza ha senso", s:[0,3,0,0,0,0,0,0] },
+      { t:"Tramandare le storie, i nomi, le genealogie — la memoria di un mondo che rischia di scomparire", s:[0,0,3,0,0,0,0,0] },
+      { t:"Trovare nuovi impieghi e nuovi contesti in cui la razza possa essere utile e rilevante oggi", s:[0,0,0,0,0,0,3,0] }
+    ]
+  },
+  {
+    t: "Come vivi il rapporto con la tradizione allevatoriale?",
+    a: [
+      { t:"È una guida fondamentale — chi ignora il passato si perde e ripete gli stessi errori", s:[0,0,3,0,0,0,0,0] },
+      { t:"È il punto di partenza, ma va reinterpretata con coraggio per adattarsi al XXI secolo", s:[0,0,0,0,0,0,3,0] },
+      { t:"È viva solo se è radicata nel territorio e nella comunità che la pratica quotidianamente", s:[0,3,0,0,0,0,0,0] },
+      { t:"Va rispettata, ma va anche sfidato quando frena il cambiamento necessario per la razza", s:[0,0,0,3,0,0,0,0] }
+    ]
+  },
+  {
+    t: "Cosa ti dà più soddisfazione nel tuo lavoro di allevatore?",
+    a: [
+      { t:"Vedere che il mio allevamento contribuisce concretamente a migliorare la genetica della razza", s:[3,0,0,0,0,0,0,0] },
+      { t:"La relazione quotidiana con i miei animali — il loro benessere, la loro fiducia", s:[0,0,0,0,0,0,0,3] },
+      { t:"Sapere che sto tramandando qualcosa di prezioso che esisteva prima di me", s:[0,0,3,0,0,0,0,0] },
+      { t:"Costruire qualcosa insieme ad altri allevatori — la rete, la comunità, i progetti condivisi", s:[0,0,0,0,0,3,0,0] }
+    ]
+  },
+  {
+    t: "Hai mai sperimentato o ti sei interessato a nuovi impieghi per il cavallo da tiro?",
+    a: [
+      { t:"Sì, attivamente — è fondamentale aprire nuovi mercati e nuove funzioni per la razza", s:[0,0,0,0,0,0,3,0] },
+      { t:"Qualcosa sì, ma sempre nel rispetto del territorio e della tradizione locale", s:[0,3,0,0,0,0,0,0] },
+      { t:"Il mio focus è sulla selezione — l'impiego è secondario rispetto alla qualità genetica", s:[3,0,0,0,0,0,0,0] },
+      { t:"Mi interessa, ma solo se gli animali sono trattati con rispetto e benessere garantito", s:[0,0,0,0,0,0,0,3] }
+    ]
+  },
+  {
+    t: "Se potessi cambiare una cosa nel mondo dell'allevamento del TPR, quale sarebbe?",
+    a: [
+      { t:"Una governance genetica più rigorosa e trasparente, con dati accessibili a tutti", s:[0,0,0,3,0,0,0,0] },
+      { t:"Più collaborazione tra allevatori, meno individualismo e diffidenza reciproca", s:[0,0,0,0,0,3,0,0] },
+      { t:"Più attenzione al benessere e all'etologia equina in tutti gli allevamenti", s:[0,0,0,0,0,0,0,3] },
+      { t:"Più coraggio collettivo nell'immaginare nuovi scenari e nuovi usi per la razza", s:[0,0,0,0,0,0,3,0] }
+    ]
+  },
+  {
+    t: "Come descrivi il tuo stile di lavoro quotidiano in stalla e al pascolo?",
+    a: [
+      { t:"Metodico e documentato — tengo registri, seguo i dati, lavoro con ordine scientifico", s:[3,0,0,0,0,0,0,0] },
+      { t:"Pratico e concreto — mi fido delle mie mani e dell'esperienza accumulata negli anni", s:[0,0,0,0,3,0,0,0] },
+      { t:"Relazionale — il mio punto di riferimento è la qualità del legame con ogni singolo animale", s:[0,0,0,0,0,0,0,3] },
+      { t:"Curioso e aperto — cerco sempre nuove connessioni, idee, esperienze da altri contesti", s:[0,0,0,0,0,0,3,0] }
+    ]
+  },
+  {
+    t: "Quale di queste frasi senti più vicina al tuo modo di essere allevatore?",
+    a: [
+      { t:"\"Non sono io che scelgo — è la genetica di popolazione che mi guida\"", s:[3,0,0,0,0,0,0,0] },
+      { t:"\"Se muore questo pascolo, muore anche questa razza\"",                  s:[0,3,0,0,0,0,0,0] },
+      { t:"\"Io non allevo solo cavalli — allevo la memoria di un mondo\"",         s:[0,0,3,0,0,0,0,0] },
+      { t:"\"Non chiedo permesso per difendere ciò che è giusto\"",                s:[0,0,0,3,0,0,0,0] },
+      { t:"\"Lo dicono i miei cavalli se sto facendo bene\"",                      s:[0,0,0,0,3,0,0,0] },
+      { t:"\"Da soli alleviamo cavalli. Insieme salviamo una razza\"",             s:[0,0,0,0,0,3,0,0] },
+      { t:"\"Non voglio conservare un fossile — voglio dare un futuro a un gigante\"", s:[0,0,0,0,0,0,3,0] },
+      { t:"\"Se il cavallo non sta bene, non esiste selezione che valga\"",        s:[0,0,0,0,0,0,0,3] }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let cur = 0;
+let scores = new Array(8).fill(0);
+
+// ═══════════════════════════════════════════════
+//  QUIZ LOGIC
+// ═══════════════════════════════════════════════
+function startQuiz() {
+  cur = 0;
+  scores = new Array(8).fill(0);
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = Q[cur];
+  const total = Q.length;
+  const pct = (cur / total) * 100;
+
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `Domanda ${cur + 1} di ${total}`;
+  document.getElementById('q-number').textContent = `Domanda ${String(cur + 1).padStart(2,'0')}`;
+  document.getElementById('q-text').textContent = q.t;
+
+  // Animate card
+  const card = document.getElementById('question-card');
+  card.classList.remove('fade-up');
+  void card.offsetWidth;
+  card.classList.add('fade-up');
+
+  // Answers
+  const list = document.getElementById('answers-list');
+  list.innerHTML = '';
+  const letters = ['A','B','C','D','E','F','G','H'];
+
+  q.a.forEach((ans, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn fade-up';
+    btn.style.animationDelay = (i * 0.07) + 's';
+    btn.innerHTML =
+      `<span class="answer-letter">${letters[i]}</span><span>${ans.t}</span>`;
+    btn.addEventListener('click', () => pick(i));
+    list.appendChild(btn);
+  });
+}
+
+function pick(idx) {
+  // Disable all
+  document.querySelectorAll('.answer-btn').forEach(b => {
+    b.disabled = true;
+  });
+  document.querySelectorAll('.answer-btn')[idx].classList.add('selected');
+
+  // Add scores
+  Q[cur].a[idx].s.forEach((v, i) => { scores[i] += v; });
+
+  setTimeout(() => {
+    cur++;
+    if (cur < Q.length) renderQuestion();
+    else showResult();
+  }, 380);
+}
+
+// ═══════════════════════════════════════════════
+//  RESULT
+// ═══════════════════════════════════════════════
+function showResult() {
+  const maxScore = Math.max(...scores);
+  const wi = scores.indexOf(maxScore);
+  const w = ARC[wi];
+
+  showScreen('screen-result');
+
+  document.getElementById('result-stripe').style.background = w.color;
+  document.getElementById('result-name').textContent = w.name;
+  document.getElementById('result-quote').textContent = w.quote;
+  document.getElementById('result-desc').textContent = w.desc;
+  document.getElementById('d-matrix').textContent = w.matrix;
+  document.getElementById('d-motivation').textContent = w.motivation;
+  document.getElementById('d-fear').textContent = w.fear;
+  document.getElementById('d-shadow').textContent = w.shadow;
+
+  drawChart(wi);
+  drawTop3();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function drawChart(wi) {
+  const SIZE = 300, C = 150, R = 108;
+  const w = ARC[wi];
+  let out = '';
+
+  // BG
+  out += `<rect width="300" height="300" fill="#F7F0E3" rx="5"/>`;
+  // Axes
+  out += `<line x1="${C}" y1="22" x2="${C}" y2="${SIZE-22}" stroke="rgba(44,24,16,0.12)" stroke-width="1.2"/>`;
+  out += `<line x1="22" y1="${C}" x2="${SIZE-22}" y2="${C}" stroke="rgba(44,24,16,0.12)" stroke-width="1.2"/>`;
+  // Labels
+  out += lbl(C, 13, 'GENETICA', 'middle');
+  out += lbl(C, SIZE-5, 'RELAZIONE', 'middle');
+  out += lblR(13, C, 'RADICI');
+  out += lblR(SIZE-13, C, 'ORIZZONTE');
+
+  // Other dots
+  ARC.forEach((a, i) => {
+    if (i === wi) return;
+    const cx = C + a.ax.x * R, cy = C - a.ax.y * R;
+    const shortName = a.name.replace(/^(Il |L'|La )/, '');
+    out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${a.color}" opacity="0.3"/>`;
+    const lx = cx + (a.ax.x >= 0 ? 9 : -9);
+    const anc = a.ax.x >= 0 ? 'start' : 'end';
+    out += `<text x="${lx.toFixed(1)}" y="${(cy+3.5).toFixed(1)}" text-anchor="${anc}" fill="${a.color}" font-size="7.5" font-family="sans-serif" opacity="0.55">${shortName}</text>`;
+  });
+
+  // Winner
+  const wx = C + w.ax.x * R, wy = C - w.ax.y * R;
+  out += `<circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="15" fill="${w.color}" opacity="0.18"/>`;
+  out += `<circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="8" fill="${w.color}" stroke="#fff" stroke-width="2.5"/>`;
+
+  document.getElementById('axes-svg').innerHTML = out;
+}
+
+function lbl(x, y, txt, anchor) {
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="#C8952C" font-size="8.5" font-family="sans-serif" font-weight="700" letter-spacing="0.8">${txt}</text>`;
+}
+function lblR(x, y, txt) {
+  return `<text x="${x}" y="${y}" text-anchor="middle" fill="#C8952C" font-size="8.5" font-family="sans-serif" font-weight="700" letter-spacing="0.8" transform="rotate(-90,${x},${y})">${txt}</text>`;
+}
+
+function drawTop3() {
+  const ranked = ARC
+    .map((a, i) => ({ a, s: scores[i] }))
+    .sort((x, y) => y.s - x.s)
+    .slice(0, 3);
+
+  const maxS = ranked[0].s || 1;
+  const cont = document.getElementById('top3-list');
+  cont.innerHTML = '';
+
+  ranked.forEach(({ a, s }, i) => {
+    const pct = (s / maxS) * 100;
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <span class="bar-name">${i+1}. ${a.name}</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="background:${a.color}" data-w="${pct}"></div>
+      </div>
+      <span class="bar-score">${s}</span>`;
+    cont.appendChild(row);
+  });
+
+  // Animate after paint
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    cont.querySelectorAll('.bar-fill').forEach(b => {
+      b.style.width = b.dataset.w + '%';
+    });
+  }));
+}
+
+// ═══════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function restartQuiz() { startQuiz(); }
+</script>
+</body>
+</html>
